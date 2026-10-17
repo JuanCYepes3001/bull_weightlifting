@@ -3,13 +3,15 @@ slug: devoluciones
 version: 1
 title: "Política de Cambios, Devoluciones y Garantías"
 status: borrador
-updated: "2026-10-01"
+updated: "2026-10-17"
 ---
 
 **BULL WEIGHTLIFTING**
-Titular: María Alejandra Cortes Camargo · Razón social / nombre comercial: Bull Weightlifting
-NIT: 109749227 · Domicilio: Bucaramanga, Santander, Colombia
-WhatsApp: 302 609 6353 · Correo: [PENDIENTE]
+Razón social: Bull Weightlifting · NIT: 1097492270
+Domicilio comercial: Bucaramanga, Santander, Colombia
+Sitio web: https://bullweightlifting.com
+Correo administrativo: admin@bullweightlifting.com
+WhatsApp empresarial: +57 302 609 6353 ([enlace directo](https://wa.me/573026096353))
 
 ## 1. Objeto y ámbito de aplicación
 Bull Weightlifting es un comercio electrónico de prendas deportivas, incluidas prendas personalizadas confeccionadas según las medidas y especificaciones que cada cliente suministra o aprueba.
@@ -44,7 +46,7 @@ Bull Weightlifting podrá solicitar fotografías, videos o información adiciona
 **Clientes internacionales.** Se aplicará el retracto en los términos anteriores y, adicionalmente, los derechos imperativos que la ley de su país de residencia les reconozca, cuando estos resulten más favorables.
 
 ## 5. Garantía legal
-Toda prenda cuenta con la garantía legal por defectos de calidad, idoneidad o incumplimiento de las características ofrecidas. Si procede, el cliente podrá optar por la reparación, el cambio del producto o la devolución del dinero, según la ley.
+Toda prenda cuenta con la garantía legal de idoneidad, calidad y seguridad regulada en los artículos 7 al 12 de la Ley 1480 de 2011, con un término de noventa (90) días calendario contados desde la fecha de entrega para prendas deportivas y de compresión. Si procede, el cliente podrá optar por la reparación, el cambio del producto o la devolución del dinero, según la ley.
 
 En los casos de garantía legal, los costos de transporte y demás gastos asociados serán asumidos por Bull Weightlifting.
 
@@ -93,10 +95,8 @@ Una vez aprobados el diseño y las medidas y iniciada la producción, el pedido 
 ## 12. Cómo presentar un reclamo
 Los reclamos por cambios, devoluciones, garantías o retracto se presentan por cualquiera de estos canales:
 
-1. **Código QR**: escanee el código QR incluido en el empaque del pedido o disponible en esta página. [PENDIENTE: enlace del formulario oficial de reclamos al que dirige el QR.]
-2. **Formulario web**: [PENDIENTE: enlace.]
-3. **Correo**: [PENDIENTE.]
-4. **WhatsApp**: 302 609 6353
+1. **Correo**: admin@bullweightlifting.com
+2. **WhatsApp**: +57 302 609 6353 ([enlace directo](https://wa.me/573026096353))
 
 Al presentar el reclamo, indique:
 
@@ -106,10 +106,10 @@ Al presentar el reclamo, indique:
 4. Fotografías o videos de la prenda y de la etiqueta.
 5. Cualquier información adicional necesaria.
 
-Bull Weightlifting registrará cada solicitud, confirmará su recepción y comunicará el procedimiento a seguir. El envío del reclamo por QR o formulario equivale a comunicación por canal oficial y deja constancia de la fecha de presentación para el cómputo de los plazos.
+Bull Weightlifting registrará cada solicitud, confirmará su recepción y comunicará el procedimiento a seguir. El envío del reclamo por correo o WhatsApp equivale a comunicación por canal oficial y deja constancia de la fecha de presentación para el cómputo de los plazos.
 
 ## 13. Plazos de respuesta y reembolso
-1. **Respuesta al reclamo**: dentro de los quince (15) días hábiles siguientes a su recepción. [PENDIENTE: confirmar que este plazo es el que se puede cumplir operativamente.]
+1. **Respuesta al reclamo**: dentro de los quince (15) días hábiles siguientes a su recepción.
 2. **Cambio o reembolso por garantía**: dentro de los veinte (20) días calendario siguientes a la recepción de la prenda, cuando su devolución sea necesaria para evaluarla.
 3. **Reembolso por retracto**: dentro de los treinta (30) días calendario siguientes a la comunicación del retracto.
 4. Cuando la ley establezca un plazo distinto para un caso específico, se aplicará el plazo legal.

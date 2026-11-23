@@ -61,6 +61,22 @@
 
   /* Grain texture */
   --noise-opacity: 0.04;
+
+  /* Zoom lento de las fotos de deportistas en el hero */
+  --animate-kenburns: kenburns 20s ease-in-out infinite alternate;
+
+  @keyframes kenburns {
+    from { transform: scale(1); }
+    to   { transform: scale(1.08); }
+  }
+
+  /* Franja de texto de la home: el contenido va duplicado, -50% = una vuelta */
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
 }
 
 /* ─── Base Styles ─────────────────────────────────────── */

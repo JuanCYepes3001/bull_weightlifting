@@ -11,14 +11,19 @@ const ContentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://source.unsplash.com https://www.paypal.com https://www.paypalobjects.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com https://api.mercadopago.com",
-  "frame-src https://www.paypal.com https://www.sandbox.paypal.com https://www.mercadopago.com https://www.mercadopago.com.co https://www.mercadopago.com.ar",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com",
+  "frame-src https://www.paypal.com https://www.sandbox.paypal.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/personalizacion", destination: "/products?q=personalizada", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
@@ -61,11 +66,28 @@ const nextConfig: NextConfig = {
 // Se restringe a la fase de build (no a `next start` / runtime del server)
 // chequeando `phase`, que Next.js pasa siempre a esta función — así el
 // guard nunca puede tumbar la app ya desplegada, solo el build.
+// Los previews de Vercel (PRs) se excluyen: deben poder desplegarse con
+// documentos en borrador para revisarlos antes de aprobarlos.
 export default function config(phase: string): NextConfig {
-  if (phase === PHASE_PRODUCTION_BUILD) {
+  const isVercelPreview =
+    process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development";
+  if (phase === PHASE_PRODUCTION_BUILD && !isVercelPreview) {
     const { ok, errors } = checkLegalDocuments();
-    if (!ok) {
+    // Override consciente y temporal: publicar con documentos en borrador.
+    // Quitar la variable de Vercel en cuanto los documentos estén "vigente".
+    // trim: un valor guardado desde una terminal Windows puede traer "\r\n"
+    const override = process.env.ALLOW_DRAFT_LEGAL_DOCS;
+    const allowDrafts = override?.trim().toLowerCase() === "true";
+    if (!ok && allowDrafts) {
+      console.warn("⚠ ALLOW_DRAFT_LEGAL_DOCS=true — se publica con documentos legales sin aprobar:\n");
+      errors.forEach((e) => console.warn(`  - ${e}`));
+    } else if (!ok) {
       console.error("✗ Guard de documentos legales falló — build abortado:\n");
+      console.error(
+        override === undefined
+          ? "  (ALLOW_DRAFT_LEGAL_DOCS no está definida en este entorno)\n"
+          : `  (ALLOW_DRAFT_LEGAL_DOCS tiene un valor no válido: ${JSON.stringify(override)})\n`
+      );
       errors.forEach((e) => console.error(`  - ${e}`));
       throw new Error(
         "Documentos legales no aprobados para producción. Ver detalle arriba."

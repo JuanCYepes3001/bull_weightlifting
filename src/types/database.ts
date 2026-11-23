@@ -496,6 +496,10 @@ export type Database = {
         Args: { p_variant_id: string; p_qty: number };
         Returns: void;
       };
+      expire_products_offers: {
+        Args: Record<never, never>;
+        Returns: void;
+      };
       create_order: {
         Args: {
           p_user_id: string;
@@ -508,6 +512,10 @@ export type Database = {
           p_items: Json; // Array<{ variant_id: string; quantity: number; unit_price: number }>
         };
         Returns: string; // order UUID
+      };
+      apply_payment_result: {
+        Args: { p_payment_id: string; p_result: "approved" | "declined"; p_amount: number | null };
+        Returns: "approved" | "declined" | "amount_mismatch" | "noop" | "not_found";
       };
     };
     Enums: {

@@ -1,17 +1,22 @@
 import { getServerUser } from "@/lib/auth";
 import { getCategories } from "@/lib/queries/categories";
+import { getAthleteImageUrls } from "@/lib/queries/athletes";
+import { getBestSellingProducts } from "@/lib/queries/products";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/home/HeroSection";
-import { BrandStatement } from "@/components/home/BrandStatement";
+import { BrandMarquee } from "@/components/home/BrandMarquee";
+import { BestSellers } from "@/components/home/BestSellers";
+import { BrandStatementCarousel } from "@/components/home/BrandStatementCarousel";
 import { CategoriesSection } from "@/components/home/CategoriesSection";
-import { TrusasSection } from "@/components/home/TrusasSection";
 import { FeaturedCTA } from "@/components/home/FeaturedCTA";
 
 export default async function HomePage() {
-  const [{ user, profile }, categories] = await Promise.all([
+  const [{ user, profile }, categories, athleteImages, bestSellers] = await Promise.all([
     getServerUser(),
     getCategories().catch(() => []),
+    getAthleteImageUrls().catch(() => []),
+    getBestSellingProducts(4).catch(() => ({ products: [], fromSales: false })),
   ]);
 
   return (
@@ -22,13 +27,16 @@ export default async function HomePage() {
         <HeroSection
           isAuthenticated={!!user}
           userName={profile?.name ?? user?.email}
+          athleteImages={athleteImages}
         />
 
-        <BrandStatement />
+        <BrandMarquee />
+
+        <BestSellers products={bestSellers.products} fromSales={bestSellers.fromSales} />
+
+        <BrandStatementCarousel imageUrls={athleteImages} />
 
         <CategoriesSection categories={categories} />
-
-        <TrusasSection />
 
         <FeaturedCTA isAuthenticated={!!user} />
       </main>

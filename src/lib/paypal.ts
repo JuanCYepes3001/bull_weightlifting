@@ -23,6 +23,24 @@ async function getAccessToken(): Promise<string> {
   return data.access_token as string;
 }
 
+/** Converts a COP total to the USD amount string sent to PayPal. */
+export function copToUSD(totalCOP: number): string {
+  const rate = Number(process.env.COP_TO_USD_RATE ?? 4200);
+  return (totalCOP / rate).toFixed(2);
+}
+
+/** Amount (USD) of an order as registered in PayPal, before capturing it. */
+export async function getPayPalOrderAmount(paypalOrderId: string): Promise<string> {
+  const token = await getAccessToken();
+  const res = await fetch(
+    `${BASE_URL}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}`,
+    { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }
+  );
+  if (!res.ok) throw new Error(`PayPal get order failed: ${await res.text()}`);
+  const data = await res.json();
+  return (data.purchase_units?.[0]?.amount?.value as string) ?? "0";
+}
+
 /**
  * Creates a PayPal order. Total is in COP; converts using COP_TO_USD_RATE env var.
  * Returns the PayPal order ID and the approval URL to redirect the user to.
@@ -34,8 +52,7 @@ export async function createPayPalOrder(
   cancelUrl: string
 ): Promise<{ paypalOrderId: string; approvalUrl: string }> {
   const token = await getAccessToken();
-  const rate = Number(process.env.COP_TO_USD_RATE ?? 4200);
-  const amountUSD = (totalCOP / rate).toFixed(2);
+  const amountUSD = copToUSD(totalCOP);
 
   const res = await fetch(`${BASE_URL}/v2/checkout/orders`, {
     method: "POST",

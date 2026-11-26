@@ -7,11 +7,11 @@ updated: "2026-11-26"
 ---
 
 ## 1. Identificación y contacto
-**BULL WEIGHTLIFTING**
-Razón social: Bull Weightlifting · NIT: 1097492270
-Domicilio comercial: Bucaramanga, Santander, Colombia · Modalidad comercial: Comercio virtual
-Sitio web: https://bullweightlifting.com
-Correo administrativo: admin@bullweightlifting.com
+**BULL WEIGHTLIFTING**\
+Razón social: Bull Weightlifting · NIT: 1097492270\
+Domicilio comercial: Bucaramanga, Santander, Colombia · Modalidad comercial: Comercio virtual\
+Sitio web: https://bullweightlifting.com\
+Correo administrativo: admin@bullweightlifting.com\
 WhatsApp empresarial: +57 302 609 6353 ([enlace directo](https://wa.me/573026096353))
 
 ## 2. Alcance de la política

@@ -9,11 +9,11 @@ updated: "2026-11-26"
 ## 1. Identificación del negocio y ámbito de aplicación
 Las presentes condiciones generales de contratación regulan las relaciones comerciales y contractuales entre Bull Weightlifting y cualquier persona natural o jurídica que realice compras o contrataciones a través de sus canales digitales (en adelante, "el Consumidor" o "el Cliente").
 
-**BULL WEIGHTLIFTING**
-Razón social: Bull Weightlifting · NIT: 1097492270
-Domicilio comercial: Bucaramanga, Santander, República de Colombia · Modalidad comercial: Comercio electrónico / Ventas a distancia
-Sitio web oficial: https://bullweightlifting.com
-Correo administrativo: admin@bullweightlifting.com
+**BULL WEIGHTLIFTING**\
+Razón social: Bull Weightlifting · NIT: 1097492270\
+Domicilio comercial: Bucaramanga, Santander, República de Colombia · Modalidad comercial: Comercio electrónico / Ventas a distancia\
+Sitio web oficial: https://bullweightlifting.com\
+Correo administrativo: admin@bullweightlifting.com\
 WhatsApp empresarial: +57 302 609 6353 ([enlace directo](https://wa.me/573026096353))
 
 La navegación en el sitio web, la cotización de productos o la confirmación de una orden de compra implica la aceptación plena de estos Términos y Condiciones, los cuales se entienden vinculantes conforme a la Ley 527 de 1999 (sobre mensajes de datos y comercio electrónico) y la Ley 1480 de 2011 (Estatuto del Consumidor).

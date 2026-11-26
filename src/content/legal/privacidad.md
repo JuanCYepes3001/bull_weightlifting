@@ -9,11 +9,11 @@ updated: "2026-11-26"
 Elaborada conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y demás normas concordantes sobre protección de datos personales en Colombia.
 
 ## 1. Identificación del responsable
-**BULL WEIGHTLIFTING**
-Razón social: Bull Weightlifting · NIT: 1097492270
-Domicilio comercial: Bucaramanga, Santander, Colombia
-Sitio web: https://bullweightlifting.com
-Correo para privacidad: admin@bullweightlifting.com
+**BULL WEIGHTLIFTING**\
+Razón social: Bull Weightlifting · NIT: 1097492270\
+Domicilio comercial: Bucaramanga, Santander, Colombia\
+Sitio web: https://bullweightlifting.com\
+Correo para privacidad: admin@bullweightlifting.com\
 WhatsApp empresarial: +57 302 609 6353
 
 ## 2. Alcance
@@ -87,6 +87,7 @@ Este sitio web utiliza únicamente cookies y almacenamiento del navegador necesa
 - **Sesión de usuario**: cookies que permiten iniciar sesión y mantener la cuenta abierta.
 - **Pago con PayPal**: una cookie temporal, con una duración máxima de 15 minutos, que conserva los datos del pedido mientras se completa el pago.
 - **Carrito de compras**: los productos seleccionados se guardan en el almacenamiento local del navegador.
+- **Preferencias**: el cierre del aviso de cookies y la aceptación de la ventana de términos se recuerdan en el almacenamiento local del navegador.
 
 Actualmente no utilizamos cookies de analítica ni de publicidad. Las pasarelas de pago externas aplican sus propias políticas cuando el cliente es redirigido a sus sitios. El usuario puede borrar o bloquear las cookies desde la configuración de su navegador; si lo hace, es posible que el inicio de sesión o el pago no funcionen correctamente.
 

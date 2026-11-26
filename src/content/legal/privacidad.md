@@ -1,9 +1,9 @@
 ---
 slug: privacidad
-version: 1
+version: 2
 title: "Política de Tratamiento de Datos Personales"
-status: borrador
-updated: "2026-10-13"
+status: vigente
+updated: "2026-11-26"
 ---
 
 Elaborada conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y demás normas concordantes sobre protección de datos personales en Colombia.
@@ -81,5 +81,14 @@ Bull Weightlifting no comercializa ni vende datos personales de sus clientes.
 ## 11. Seguridad de la información
 Implementamos medidas técnicas, humanas y administrativas razonables y adecuadas para proteger los datos personales contra adulteración, pérdida, consulta, uso o acceso no autorizado o fraudulento.
 
-## 12. Modificaciones de la política
+## 12. Cookies y almacenamiento local
+Este sitio web utiliza únicamente cookies y almacenamiento del navegador necesarios para su funcionamiento:
+
+- **Sesión de usuario**: cookies que permiten iniciar sesión y mantener la cuenta abierta.
+- **Pago con PayPal**: una cookie temporal, con una duración máxima de 15 minutos, que conserva los datos del pedido mientras se completa el pago.
+- **Carrito de compras**: los productos seleccionados se guardan en el almacenamiento local del navegador.
+
+Actualmente no utilizamos cookies de analítica ni de publicidad. Las pasarelas de pago externas aplican sus propias políticas cuando el cliente es redirigido a sus sitios. El usuario puede borrar o bloquear las cookies desde la configuración de su navegador; si lo hace, es posible que el inicio de sesión o el pago no funcionen correctamente.
+
+## 13. Modificaciones de la política
 Bull Weightlifting se reserva el derecho de modificar esta política en cualquier momento. Cualquier cambio sustancial será publicado oportunamente en nuestro sitio web oficial https://bullweightlifting.com.

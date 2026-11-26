@@ -1,9 +1,9 @@
 ---
 slug: envios
-version: 1
+version: 2
 title: "Política de Envíos"
-status: borrador
-updated: "2026-10-17"
+status: vigente
+updated: "2026-11-26"
 ---
 
 ## 1. Identificación y contacto

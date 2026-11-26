@@ -1,12 +1,13 @@
 ---
 tags: [estado, bull-weightlifting, activo]
-updated: 2026-10-17
+updated: 2026-11-26
 proyecto: "[[proyectos/bull-weightlifting]]"
 ---
 
 # STATE — Bull Weightlifting
 
-> Última actualización: 2026-11-07 — PR #36 con CI y Vercel en verde, ver [[diario/2026-11-07]]
+> 2026-11-26 — Legales vigentes (v2), cookies y ventana de términos; commit local sin subir, ver [[diario/2026-11-26]]
+> Antes: 2026-11-07 — PR #36 con CI y Vercel en verde, ver [[diario/2026-11-07]]
 > Ver historial completo en [[diario/2026-05-04]] | anteriores: [[diario/2026-05-03]] [[diario/2026-04-17]]
 
 ---

@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Inter, Arimo } from "next/font/google";
 import "./globals.css";
 import { CartSyncProvider } from "@/components/CartSyncProvider";
+import { CookieNotice } from "@/components/legal/CookieNotice";
+import { TermsGate } from "@/components/legal/TermsGate";
+import { REQUIRED_ACCEPTANCE_SLUGS } from "@/lib/legal/acceptance";
+import { getLegalDocument } from "@/lib/legal/documents";
 
 /* ─── Google Fonts ────────────────────────────────────── */
 const bebasNeue = Bebas_Neue({
@@ -51,6 +55,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const legalVersion = REQUIRED_ACCEPTANCE_SLUGS.map(
+    (slug) => `${slug}:${getLegalDocument(slug)?.version}`
+  ).join("|");
+
   return (
     <html
       lang="es"
@@ -59,6 +67,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased">
         <CartSyncProvider />
         {children}
+        <CookieNotice />
+        <TermsGate version={legalVersion} />
       </body>
     </html>
   );

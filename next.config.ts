@@ -19,6 +19,10 @@ const ContentSecurityPolicy = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // unzipper (dependencia de exceljs, forzada en package.json) hace require de
+  // @aws-sdk/client-s3, que es opcional y no está instalado: sin esto el
+  // empaquetador intenta resolverlo y el build falla.
+  serverExternalPackages: ["exceljs"],
   async redirects() {
     return [
       { source: "/personalizacion", destination: "/products?q=personalizada", permanent: true },

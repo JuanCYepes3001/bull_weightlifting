@@ -1,6 +1,16 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Category, Gender } from "@/types";
 
+/**
+ * Categorías ordenadas por `position`.
+ *
+ * Con `gender` se devuelven las de ese género y las unisex: una categoría
+ * general (Camisetas, Accesorios…) puede tener productos de hombre y de mujer;
+ * el género de cada producto se filtra aparte en /products.
+ *
+ * `images` reúne la primera foto de cada producto activo y, al final, la imagen
+ * propia de la categoría (si tiene), para que el carrusel del inicio las rote.
+ */
 export async function getCategories(gender?: Gender): Promise<Category[]> {
   const supabase = await createClient();
 
@@ -9,35 +19,33 @@ export async function getCategories(gender?: Gender): Promise<Category[]> {
     .select("*")
     .order("position", { ascending: true });
 
-  if (gender) query = query.eq("gender", gender);
+  if (gender) query = query.or(`gender.eq.${gender},gender.eq.unisex`);
 
   const { data: cats, error } = await query;
   if (error) throw error;
   if (!cats?.length) return [];
 
-  // For categories without image_url, use the first product image of that category
-  const needsImage = cats.filter((c) => !c.image_url).map((c) => c.id);
-  if (needsImage.length > 0) {
-    const { data: products } = await supabase
-      .from("products")
-      .select("category_id, product_images(url, position)")
-      .in("category_id", needsImage)
-      .eq("is_active", true);
+  const { data: products } = await supabase
+    .from("products")
+    .select("category_id, created_at, product_images(url, position)")
+    .in("category_id", cats.map((c) => c.id))
+    .eq("is_active", true)
+    .order("created_at", { ascending: true });
 
-    const imageMap = new Map<string, string>();
-    for (const p of (products ?? []) as Array<{ category_id: string; product_images: Array<{ url: string; position: number }> }>) {
-      if (!imageMap.has(p.category_id)) {
-        const imgs = [...(p.product_images ?? [])].sort((a, b) => a.position - b.position);
-        if (imgs[0]?.url) imageMap.set(p.category_id, imgs[0].url);
-      }
-    }
-
-    return cats.map((c) => ({
-      ...c,
-      image_url: c.image_url ?? imageMap.get(c.id) ?? null,
-    })) as Category[];
+  const productImages = new Map<string, string[]>();
+  for (const p of (products ?? []) as Array<{
+    category_id: string;
+    product_images: Array<{ url: string; position: number }> | null;
+  }>) {
+    const first = [...(p.product_images ?? [])].sort((a, b) => a.position - b.position)[0];
+    if (!first?.url) continue;
+    const list = productImages.get(p.category_id) ?? [];
+    list.push(first.url);
+    productImages.set(p.category_id, list);
   }
 
-  return cats as Category[];
+  return cats.map((c) => {
+    const images = [...(productImages.get(c.id) ?? []), ...(c.image_url ? [c.image_url] : [])];
+    return { ...c, image_url: images[0] ?? null, images };
+  }) as Category[];
 }
-

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { SafeImage } from "@/components/ui/SafeImage";
+import { CategoryCardImage } from "./CategoryCardImage";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Category } from "@/types";
@@ -198,25 +198,15 @@ export function CategoriesSection({ categories }: CategoriesSectionProps) {
                   style={{ background: `linear-gradient(160deg, ${palette.from}, ${palette.to})` }}
                   draggable={false}
                 >
-                  {cat.image_url ? (
-                    <SafeImage
-                      src={cat.image_url}
-                      alt={cat.name ?? ""}
-                      fill
-                      sizes="288px"
-                      className="object-cover opacity-60 transition-transform duration-700 group-hover:scale-105"
-                      draggable={false}
-                      fallback={
-                        <div className="absolute inset-0 flex items-center justify-center" style={{ color: palette.accent }}>
-                          {art}
-                        </div>
-                      }
-                    />
-                  ) : (
-                    <div className="absolute inset-0 flex items-center justify-center" style={{ color: palette.accent }}>
-                      {art}
-                    </div>
-                  )}
+                  <CategoryCardImage
+                    images={cat.images ?? (cat.image_url ? [cat.image_url] : [])}
+                    alt={cat.name ?? ""}
+                    fallback={
+                      <div className="absolute inset-0 flex items-center justify-center" style={{ color: palette.accent }}>
+                        {art}
+                      </div>
+                    }
+                  />
 
                   {/* Glow */}
                   <div

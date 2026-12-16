@@ -33,6 +33,8 @@ export interface Category {
   slug: string;
   gender: Gender;
   image_url: string | null;
+  /** Fotos para el carrusel del inicio (ver getCategories). */
+  images?: string[];
   created_at: string;
 }
 

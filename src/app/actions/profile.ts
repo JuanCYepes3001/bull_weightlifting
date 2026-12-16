@@ -42,7 +42,8 @@ export async function addAddressAction(
     label: formData.get("label"),
     street: formData.get("street"),
     city: formData.get("city"),
-    department: formData.get("department"),
+    state: formData.get("state"),
+    country: formData.get("country"),
     zip_code: formData.get("zip_code") || undefined,
     is_default:
       formData.get("is_default") === "true" ||
@@ -70,7 +71,11 @@ export async function addAddressAction(
     label: parsed.data.label,
     street: parsed.data.street,
     city: parsed.data.city,
-    department: parsed.data.department,
+    // Mismo formato que guarda el registro (actions/auth.ts): `department`
+    // se mantiene por compatibilidad con pedidos y direcciones antiguas.
+    state: parsed.data.state,
+    department: parsed.data.state,
+    country: parsed.data.country,
     zip_code: parsed.data.zip_code,
     is_default: parsed.data.is_default ?? false,
   };

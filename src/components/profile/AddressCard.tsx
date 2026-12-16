@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Trash2, MapPin } from "lucide-react";
 import type { Address } from "@/types";
 import { deleteAddressAction } from "@/app/actions/profile";
+import { countryName, stateName } from "@/lib/address";
 
 interface AddressCardProps {
   address: Address;
@@ -41,7 +42,10 @@ export function AddressCard({ address }: AddressCardProps) {
       </div>
       <div className="font-body text-sm text-white/40 leading-relaxed pl-5">
         <p>{address.street}</p>
-        <p>{address.city}, {address.department}</p>
+        <p>
+          {address.city}, {stateName(address.country ?? "CO", address.state ?? address.department)}
+          {address.country && address.country !== "CO" && `, ${countryName(address.country)}`}
+        </p>
         {address.zip_code && <p>{address.zip_code}</p>}
       </div>
     </div>

@@ -7,7 +7,12 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendWhatsApp, buildOrderConfirmationMessage } from "@/lib/whatsapp";
 import { sendOrderConfirmationEmail } from "@/lib/email";
-import { createPayPalOrder, capturePayPalOrder } from "@/lib/paypal";
+import {
+  createPayPalOrder,
+  capturePayPalOrder,
+  getPayPalOrderAmount,
+  copToUSD,
+} from "@/lib/paypal";
 import { buildWompiCheckoutUrl, isWompiConfigured } from "@/lib/wompi";
 import { expireStaleWompiOrders } from "@/lib/payments";
 import { normalizeWhatsAppNumber } from "@/lib/phone";
@@ -216,6 +221,28 @@ export async function createOrderAction(
   );
 }
 
+/** Current total of a cart from DB prices, verifying there is enough stock. */
+async function quoteCart(items: CheckoutItem[]): Promise<{ total: number } | { error: string }> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("product_variants")
+    .select("id, stock, products(price, is_on_sale, sale_price)")
+    .in("id", items.map((i) => i.variantId));
+  if (error || !data) return { error: "Error al verificar disponibilidad" };
+
+  let total = 0;
+  for (const item of items) {
+    const v = (data as VariantWithPrice[]).find((row) => row.id === item.variantId);
+    if (!v?.products) return { error: `Precio no disponible para ${item.productName}` };
+    if (!Number.isInteger(item.quantity) || item.quantity < 1 || v.stock < item.quantity) {
+      return { error: `Sin stock suficiente para ${item.productName}` };
+    }
+    const p = v.products;
+    total += (p.is_on_sale && p.sale_price != null ? p.sale_price : p.price) * item.quantity;
+  }
+  return { total };
+}
+
 /* ─── PayPal: step 1 — create order + store pending data ── */
 
 export async function createPayPalOrderAction(
@@ -258,13 +285,12 @@ export async function createPayPalOrderAction(
       `${siteUrl}/checkout`
     );
 
-    // Store pending checkout in a short-lived cookie (totalUSD used to verify captured amount)
-    const rate = Number(process.env.COP_TO_USD_RATE ?? 4200);
-    const totalUSD = (total / rate).toFixed(2);
+    // Store pending checkout in a short-lived cookie. The customer can edit their
+    // own cookies, so amounts are recomputed from the DB when finalizing.
     const jar = await cookies();
     jar.set(
       "paypal_pending",
-      JSON.stringify({ items, shipping: validShipping, paypalOrderId, totalUSD }),
+      JSON.stringify({ items, shipping: validShipping, paypalOrderId }),
       { maxAge: 60 * 15, httpOnly: true, sameSite: "lax", path: "/" }
     );
 
@@ -283,7 +309,7 @@ export async function finalizePayPalOrderAction(
   const raw = jar.get("paypal_pending")?.value;
   if (!raw) return { error: "Sesión de pago expirada. Intenta de nuevo desde el carrito." };
 
-  let pending: { items: CheckoutItem[]; shipping: ShippingAddress; paypalOrderId: string; totalUSD: string };
+  let pending: { items: CheckoutItem[]; shipping: ShippingAddress; paypalOrderId: string };
   try {
     pending = JSON.parse(raw);
   } catch {
@@ -295,12 +321,27 @@ export async function finalizePayPalOrderAction(
   }
 
   try {
+    // Checked BEFORE capturing: the cart must still be available and cost
+    // exactly what the customer approved in PayPal, so nobody pays for one cart
+    // and receives another, and nobody is charged for an order that can't exist
+    const quote = await quoteCart(pending.items);
+    if ("error" in quote) return quote;
+    const expectedUSD = copToUSD(quote.total);
+    const matchesCart = (amount: string) =>
+      Math.abs(parseFloat(amount) - parseFloat(expectedUSD)) <= 0.02;
+
+    const approvedAmount = await getPayPalOrderAmount(paypalOrderId);
+    if (!matchesCart(approvedAmount)) {
+      console.error(`[PayPal] Cart mismatch: approved=${approvedAmount} expected=${expectedUSD}`);
+      return { error: "El total del carrito cambió. No se realizó ningún cobro; intenta de nuevo." };
+    }
+
     const { status, captureId, capturedAmount } = await capturePayPalOrder(paypalOrderId);
     if (status !== "COMPLETED") {
       return { error: `Pago no completado (estado: ${status}). Intenta de nuevo.` };
     }
-    if (Math.abs(parseFloat(capturedAmount) - parseFloat(pending.totalUSD)) > 0.02) {
-      console.error(`[PayPal] Amount mismatch: captured=${capturedAmount} expected=${pending.totalUSD}`);
+    if (!matchesCart(capturedAmount)) {
+      console.error(`[PayPal] Amount mismatch: captured=${capturedAmount} expected=${expectedUSD}`);
       return { error: "El monto capturado no coincide con el total. Contacta soporte." };
     }
 

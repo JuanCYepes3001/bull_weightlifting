@@ -1,52 +1,59 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { addAddressAction } from "@/app/actions/profile";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
+import {
+  AddressForm as LocationFields,
+  EMPTY_ADDRESS,
+  type AddressValue,
+} from "@/components/ui/AddressForm";
 
-/* Schema local sin el optional en is_default para react-hook-form */
-const formSchema = z.object({
-  label:      z.string().min(1, "La etiqueta es requerida"),
-  street:     z.string().min(5, "Ingresa una dirección válida"),
-  city:       z.string().min(2, "La ciudad es requerida"),
-  department: z.string().min(2, "El departamento es requerido"),
-  zip_code:   z.string().optional(),
-  is_default: z.boolean(),
-});
-
-type FormValues = z.infer<typeof formSchema>;
-
+/**
+ * Agregar dirección desde el perfil. Usa los mismos desplegables de país,
+ * departamento y ciudad que el registro y el checkout, para que la dirección
+ * guardada se pueda preseleccionar al comprar.
+ */
 export function AddressForm() {
   const [open, setOpen] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [label, setLabel] = useState("");
+  const [isDefault, setIsDefault] = useState(false);
+  const [addr, setAddr] = useState<AddressValue>(EMPTY_ADDRESS);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<FormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: { is_default: false },
-  });
+  const close = () => {
+    setOpen(false);
+    setLabel("");
+    setIsDefault(false);
+    setAddr(EMPTY_ADDRESS);
+    setError(null);
+  };
 
-  const onSubmit = async (data: FormValues) => {
-    setServerError(null);
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!label.trim()) return setError("La etiqueta es requerida");
+    if (!addr.country || !addr.state || !addr.city || !addr.address.trim()) {
+      return setError("Completa país, departamento, ciudad y dirección");
+    }
+
     const fd = new FormData();
-    fd.append("label", data.label);
-    fd.append("street", data.street);
-    fd.append("city", data.city);
-    fd.append("department", data.department);
-    if (data.zip_code) fd.append("zip_code", data.zip_code);
-    fd.append("is_default", data.is_default ? "true" : "false");
+    fd.append("label", label.trim());
+    fd.append("street", addr.address.trim());
+    fd.append("city", addr.city);
+    fd.append("state", addr.state);
+    fd.append("country", addr.country);
+    if (addr.zip_code) fd.append("zip_code", addr.zip_code);
+    fd.append("is_default", isDefault ? "true" : "false");
 
+    setSubmitting(true);
     const result = await addAddressAction(fd);
-    if (result.error) setServerError(result.error);
-    else { reset(); setOpen(false); }
+    setSubmitting(false);
+    if (result.error) setError(result.error);
+    else close();
   };
 
   if (!open) {
@@ -61,38 +68,45 @@ export function AddressForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="border border-white/10 p-6 space-y-4">
+    <form onSubmit={onSubmit} className="border border-white/10 p-6 space-y-4">
       <div className="flex items-center justify-between mb-2">
         <h3 className="font-heading text-sm text-white tracking-wider">NUEVA DIRECCIÓN</h3>
         <button
           type="button"
-          onClick={() => { setOpen(false); reset(); }}
+          onClick={close}
           className="font-body text-xs text-white/30 hover:text-white transition-colors"
         >
           Cancelar
         </button>
       </div>
 
-      {serverError && (
+      {error && (
         <div className="border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-400 font-body">
-          {serverError}
+          {error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Input label="Etiqueta (ej. Casa)" placeholder="Casa" error={errors.label?.message} {...register("label")} />
-        <Input label="Dirección" placeholder="Calle 123 #45-67" error={errors.street?.message} {...register("street")} />
-        <Input label="Ciudad" placeholder="Bogotá" error={errors.city?.message} {...register("city")} />
-        <Input label="Departamento" placeholder="Cundinamarca" error={errors.department?.message} {...register("department")} />
-        <Input label="Código postal (opcional)" placeholder="110111" error={errors.zip_code?.message} {...register("zip_code")} />
-      </div>
+      <Input
+        label="Etiqueta (ej. Casa)"
+        placeholder="Casa"
+        value={label}
+        onChange={(e) => setLabel(e.target.value)}
+        required
+      />
+
+      <LocationFields value={addr} onChange={setAddr} />
 
       <label className="flex items-center gap-2 cursor-pointer">
-        <input type="checkbox" {...register("is_default")} className="accent-crimson" />
+        <input
+          type="checkbox"
+          checked={isDefault}
+          onChange={(e) => setIsDefault(e.target.checked)}
+          className="accent-crimson"
+        />
         <span className="font-body text-xs text-white/50">Establecer como dirección principal</span>
       </label>
 
-      <Button type="submit" loading={isSubmitting}>
+      <Button type="submit" loading={submitting}>
         Guardar dirección
       </Button>
     </form>

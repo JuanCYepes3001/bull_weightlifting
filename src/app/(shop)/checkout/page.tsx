@@ -10,7 +10,7 @@ import { getUserAddressesAction } from "@/app/actions/addresses";
 import { AddressForm, EMPTY_ADDRESS, type AddressValue } from "@/components/ui/AddressForm";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { STATES_BY_COUNTRY } from "@/lib/locationData";
+import { addressToValue, stateName } from "@/lib/address";
 import { normalizeWhatsAppNumber } from "@/lib/phone";
 import type { Address } from "@/types";
 
@@ -23,9 +23,6 @@ const PAYMENT_METHODS = [
   { id: "contraentrega", label: "Contra entrega",       icon: "🚚", note: "Pago en efectivo al recibir" },
 ];
 
-function stateName(countryCode: string, stateCode: string): string {
-  return STATES_BY_COUNTRY[countryCode]?.find((s) => s.code === stateCode)?.name ?? stateCode;
-}
 
 export default function CheckoutPage() {
   const items      = useCartStore((s) => s.items);
@@ -53,13 +50,7 @@ export default function CheckoutPage() {
 
   const applySavedAddress = (addr: Address) => {
     setSelectedSavedId(addr.id);
-    setAddrValue({
-      country: addr.country ?? "CO",
-      state:   addr.state ?? addr.department ?? "",
-      city:    addr.city ?? "",
-      address: addr.street ?? "",
-      zip_code: addr.zip_code ?? "",
-    });
+    setAddrValue(addressToValue(addr));
   };
 
   // WhatsApp is mandatory: confirmation, order progress and trusa

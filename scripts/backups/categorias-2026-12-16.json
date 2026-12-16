@@ -1,0 +1,535 @@
+{
+  "categories": [
+    {
+      "id": "f695125e-a532-48c4-bd78-06bb341f5d6b",
+      "name": "Camisetas",
+      "slug": "camisetas",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 1,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "f8dbebb1-d984-41f0-b03a-9f088fb5a618",
+      "name": "Sudaderas",
+      "slug": "sudaderas",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 4,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "114af13d-8c7a-48e9-9a0e-bc5dfcc19d76",
+      "name": "Leggings",
+      "slug": "leggings",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 5,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "4533aa8e-c88b-471d-8311-a4069d3b74a2",
+      "name": "Sports Bras",
+      "slug": "sports-bras",
+      "gender": "mujer",
+      "image_url": null,
+      "position": 6,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "f18c2784-f58f-4f6c-88ff-05eecae0030e",
+      "name": "Tops Deportivos",
+      "slug": "tops",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 7,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "3c67f58c-818e-46c4-9b2e-708e7ff8339c",
+      "name": "Busos Compresión",
+      "slug": "busos-compresion",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 8,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "30f13be4-7f4f-4e27-b2f8-834fe0b27fd0",
+      "name": "Crop Tops Compresión",
+      "slug": "crop-tops",
+      "gender": "mujer",
+      "image_url": null,
+      "position": 9,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "8f1594d4-f0f9-4475-9943-83c9aec3efd6",
+      "name": "Accesorios",
+      "slug": "accesorios",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 11,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "3af1bea5-1eeb-4e66-92f1-b2fa64e2b96d",
+      "name": "Bandanas",
+      "slug": "bandanas",
+      "gender": "mujer",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-04-13T22:25:33.881264+00:00"
+    },
+    {
+      "id": "5995876a-a93c-4aef-be1f-c22e9588eef7",
+      "name": "Sportbras",
+      "slug": "sportbras",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-05-03T23:33:41.592485+00:00"
+    },
+    {
+      "id": "cc878adb-4a41-487f-ba70-75a599fe03e9",
+      "name": "Camisas",
+      "slug": "camisas",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-05-03T23:33:41.592485+00:00"
+    },
+    {
+      "id": "84adc410-55bc-4a5c-a767-2728c1320d8e",
+      "name": "Shorts",
+      "slug": "shorts",
+      "gender": "mujer",
+      "image_url": null,
+      "position": 3,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "293ba1b1-17a7-4eb2-ae93-47e344c09c09",
+      "name": "Toptanks",
+      "slug": "toptanks",
+      "gender": "mujer",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-05-03T23:33:41.592485+00:00"
+    },
+    {
+      "id": "bc45bd95-b266-40aa-a0d9-6da908052690",
+      "name": "Busos",
+      "slug": "busos",
+      "gender": "hombre",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-05-03T23:33:41.592485+00:00"
+    },
+    {
+      "id": "1899b2ee-d5b7-407f-af7b-3bacca20034c",
+      "name": "Sports",
+      "slug": "sports",
+      "gender": "mujer",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-05-04T18:35:56.427276+00:00"
+    },
+    {
+      "id": "76cc4ce3-5ce9-4931-a77d-262200065e5e",
+      "name": "Trusas",
+      "slug": "trusas",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 2,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "8669c11e-f209-4cf8-b5d7-cc5b08624143",
+      "name": "Licras",
+      "slug": "licras",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 10,
+      "created_at": "2026-04-08T18:02:07.713326+00:00"
+    },
+    {
+      "id": "a920c612-111a-410a-8532-7846293aa9e2",
+      "name": "Wristbands",
+      "slug": "wristbands",
+      "gender": "unisex",
+      "image_url": null,
+      "position": 0,
+      "created_at": "2026-05-03T23:33:41.592485+00:00"
+    }
+  ],
+  "products": [
+    {
+      "id": "d734901d-35e6-4ff5-8f01-e1f4713af1a6",
+      "name": "Short",
+      "slug": "short",
+      "gender": "mujer",
+      "category_id": "84adc410-55bc-4a5c-a767-2728c1320d8e",
+      "product_images": [
+        {
+          "id": "a41585a4-50c6-4821-a5d2-17d6fa96ca63",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Short%20NEGRO.jpg",
+          "position": 0
+        },
+        {
+          "id": "6d5fe7be-d8fd-4755-a774-8c39556f1bd9",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Short%20AZUL_MARINO.jpg",
+          "position": 1
+        },
+        {
+          "id": "ed4c0a76-6f74-4242-8614-dd052f8bd1ea",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Short%20AMARILLO.jpg",
+          "position": 2
+        },
+        {
+          "id": "7f545f37-bb0b-4894-84fa-7228b4bd4a58",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Short%20ROSADO.jpg",
+          "position": 3
+        },
+        {
+          "id": "87df4c2e-a1d5-4d6a-ae41-4dc08a69950b",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Short%20ROJO.jpg",
+          "position": 4
+        },
+        {
+          "id": "6d9c3870-dfba-4b37-923d-a685788882db",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Short%20VERDE_MILITAR.jpg",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "c6234168-a509-4cdc-b25e-496f2b03b89f",
+      "name": "Toptank",
+      "slug": "toptank",
+      "gender": "mujer",
+      "category_id": "293ba1b1-17a7-4eb2-ae93-47e344c09c09",
+      "product_images": [
+        {
+          "id": "5115cde2-c54a-40c4-9e0c-ee3e16de2034",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Toptank%20NEGRO.jpg",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "id": "8b36f448-c3f4-4396-afc5-da6a054cf018",
+      "name": "CamisaCompression",
+      "slug": "camisacompression",
+      "gender": "unisex",
+      "category_id": "cc878adb-4a41-487f-ba70-75a599fe03e9",
+      "product_images": [
+        {
+          "id": "9e17be16-5856-47d3-afe4-eaedb6ab9421",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaCompression%20NEGRO.jpg",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "id": "825b1053-456b-44c0-bdff-73b2b6a6d028",
+      "name": "BusoCompression",
+      "slug": "busocompression",
+      "gender": "hombre",
+      "category_id": "bc45bd95-b266-40aa-a0d9-6da908052690",
+      "product_images": [
+        {
+          "id": "04f5af15-f6a8-4930-9f6f-d0c287fa50d3",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/BusoCompression%20NEGRO.jpg",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "id": "6b19d55c-5a67-4e28-9252-ff1601af1f03",
+      "name": "ToptankCuelloAlto",
+      "slug": "toptankcuelloalto",
+      "gender": "mujer",
+      "category_id": "293ba1b1-17a7-4eb2-ae93-47e344c09c09",
+      "product_images": []
+    },
+    {
+      "id": "4d4f69ec-81ab-4e98-93d0-9a556746a29c",
+      "name": "CamisaMangaSizaRunning",
+      "slug": "camisamangasizarunning",
+      "gender": "unisex",
+      "category_id": "cc878adb-4a41-487f-ba70-75a599fe03e9",
+      "product_images": []
+    },
+    {
+      "id": "9ef804ba-5599-4b56-b081-fa636bfdb3be",
+      "name": "LicraLarga",
+      "slug": "licralarga",
+      "gender": "hombre",
+      "category_id": "8669c11e-f209-4cf8-b5d7-cc5b08624143",
+      "product_images": [
+        {
+          "id": "90ad081e-2fb0-4763-aec1-a076c7d424d5",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Licra_hombre.jpeg",
+          "position": 0
+        },
+        {
+          "id": "220ed18d-38a9-4fbc-88d6-375aa7b4d678",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Licra_hombre2.jpeg",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "a577d6fc-b9db-4809-9bf9-0f75d949db51",
+      "name": "Short Para Hombre",
+      "slug": "shorthombre",
+      "gender": "hombre",
+      "category_id": "84adc410-55bc-4a5c-a767-2728c1320d8e",
+      "product_images": [
+        {
+          "id": "c0197761-a47c-4268-aeca-32d9c1b67166",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/ShortHombre%20Negro%20.jpeg",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "id": "78021215-6b42-4283-8d4c-8288d71b4ac7",
+      "name": "Sport Bra",
+      "slug": "sportbra",
+      "gender": "mujer",
+      "category_id": "4533aa8e-c88b-471d-8311-a4069d3b74a2",
+      "product_images": [
+        {
+          "id": "9aa9b2c6-4547-44b9-9426-38254aa95a7b",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/SportBra%20Verde.jpeg",
+          "position": 0
+        },
+        {
+          "id": "3f792c5e-a582-4c18-94d3-3dc857a75210",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/SportBra%20Lila.jpeg",
+          "position": 1
+        },
+        {
+          "id": "35b69bee-0dfc-407a-a2d3-08e821cd4578",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/SportBra%20Negro.jpeg",
+          "position": 2
+        },
+        {
+          "id": "872891d0-5db7-4ed0-88a6-b0d7fee97fd5",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/SportBra%20Rosado.jpeg",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "id": "38a10c68-7975-4c44-ab65-da8a453731ed",
+      "name": "CamisaClasicaLogo",
+      "slug": "camisaclasicalogo",
+      "gender": "unisex",
+      "category_id": "cc878adb-4a41-487f-ba70-75a599fe03e9",
+      "product_images": [
+        {
+          "id": "8bf6296b-54ae-4793-8059-c65710b4168f",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20ROJO.jpeg",
+          "position": 0
+        },
+        {
+          "id": "7ce23b19-9b49-49d2-bf2b-27fa60ab1f01",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20NEGRO.jpeg",
+          "position": 1
+        },
+        {
+          "id": "bdfc319c-eb6b-465f-8e9d-01d8ebe35051",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20AMARILLO.jpeg",
+          "position": 2
+        },
+        {
+          "id": "b111fab2-adb0-4364-9253-5461f25d4daa",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20VERDE_MILITAR.jpeg",
+          "position": 3
+        },
+        {
+          "id": "08c87619-24ad-46ff-8c26-8fa15a5955e6",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20AZUL_MARINO.jpeg",
+          "position": 4
+        },
+        {
+          "id": "039ed7a6-9709-4d23-8bf0-be1ad9abdcbb",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20ROSADA.jpeg",
+          "position": 5
+        },
+        {
+          "id": "18b8f1e2-68ee-4201-95a6-26fe110892f6",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20PALO_ROSA.jpeg",
+          "position": 6
+        },
+        {
+          "id": "c25c4e42-1260-4efb-abec-64cf446a29d7",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20MORADA.jpeg",
+          "position": 7
+        },
+        {
+          "id": "28c1ed07-abe0-4e47-a115-568f49f44260",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20LILA.jpeg",
+          "position": 8
+        },
+        {
+          "id": "5ea3a893-bd69-4e49-93da-b1b542aa9ba7",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20TERRACOTA.jpeg",
+          "position": 9
+        },
+        {
+          "id": "2abf4e1d-b88f-418d-bac4-ffd4df1151a7",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/CamisaClasicaLogo%20FUCSIA.jpeg",
+          "position": 10
+        }
+      ]
+    },
+    {
+      "id": "f5728873-7107-420b-a8d3-d63a90ad1373",
+      "name": "Wristbands",
+      "slug": "wristbands",
+      "gender": "unisex",
+      "category_id": "a920c612-111a-410a-8532-7846293aa9e2",
+      "product_images": [
+        {
+          "id": "22c52f3e-4508-4423-bdec-b46347d77ebb",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Wristbands%20AMARILLO.jpeg",
+          "position": 0
+        },
+        {
+          "id": "b9f3760c-d3d9-4b8a-b27f-0361265a1aa4",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Wristbands%20AZUL.jpeg",
+          "position": 1
+        },
+        {
+          "id": "7c782313-e29d-4337-af03-64087393acfd",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Wristbands%20NEGRO.jpeg",
+          "position": 2
+        },
+        {
+          "id": "ac1df549-a4a3-48dc-82b9-98845600f089",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Wristbands%20ROJO.jpeg",
+          "position": 3
+        },
+        {
+          "id": "e642e473-7484-469f-aadc-44925e8266ee",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/Wristbands%20ROSADO.jpeg",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "aa4e2cdd-04b6-4271-976d-3efdbba4c891",
+      "name": "LicraMujer",
+      "slug": "licramujer",
+      "gender": "mujer",
+      "category_id": "8669c11e-f209-4cf8-b5d7-cc5b08624143",
+      "product_images": [
+        {
+          "id": "663416c7-20df-4470-9cbe-d9218e10a669",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/LicraMujer.jpeg",
+          "position": 0
+        },
+        {
+          "id": "714b6ca0-0fc5-479e-a88a-539532513eee",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/LicraMujer%20NEGRA.jpeg",
+          "position": 1
+        },
+        {
+          "id": "bfcd59e9-7b9d-48be-87f2-04c0582f4e05",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/LicraMujer%20AMARILLA.jpeg",
+          "position": 2
+        },
+        {
+          "id": "c4baa2d0-1d23-441b-a6d3-6c38f30b5544",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/LicraMujer%20AZUL_MARINO.jpeg",
+          "position": 3
+        },
+        {
+          "id": "0063ba5f-3eb3-41fe-aa9a-c5c6f87ff7fa",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/LicraMujer%20ROSADA.jpeg",
+          "position": 4
+        },
+        {
+          "id": "87f13dcd-0cc8-43f7-97e8-f44110dc159b",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/LicraMujer%20VERDE_MILITAR.jpeg",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "e2efb81e-71fe-4049-a513-7324a99363f9",
+      "name": "Trusa Clásica Personalizada",
+      "slug": "trusaclasicapersonalizada",
+      "gender": "unisex",
+      "category_id": "76cc4ce3-5ce9-4931-a77d-262200065e5e",
+      "product_images": [
+        {
+          "id": "b38bb7ac-e652-4f63-889c-c63afcb1779e",
+          "url": "https://xagdkfvnyniwyykfbrke.supabase.co/storage/v1/object/public/products/92ca1f57-0fa8-4551-b6d1-2b7268f6beda.jpeg",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "id": "a4eb7da4-0c87-433e-9564-90f8c1ec1a93",
+      "name": "Trusa Mangas Personalizada",
+      "slug": "trusamangaspersonalizada",
+      "gender": "unisex",
+      "category_id": "76cc4ce3-5ce9-4931-a77d-262200065e5e",
+      "product_images": []
+    },
+    {
+      "id": "87d3575e-9174-4b60-a62c-a5dc3863ac52",
+      "name": "Trusa Albornoz Personalizada",
+      "slug": "trusaalbornozpersonalizada",
+      "gender": "unisex",
+      "category_id": "76cc4ce3-5ce9-4931-a77d-262200065e5e",
+      "product_images": []
+    }
+  ],
+  "files": [
+    "0d1dd6d1-7d0b-4666-9c20-928ae54e938c.png",
+    "17ff382c-14fe-4556-b27b-4a481863c2a4.png",
+    "474e4d4a-8d81-466b-9171-08e2961a7c8d.png",
+    "92ca1f57-0fa8-4551-b6d1-2b7268f6beda.jpeg",
+    "BandanaDeportivaMujer.jpeg",
+    "CamisaClasica AzulPetroleo.jpeg",
+    "CamisaClasica Mostaza.jpeg",
+    "CamisaClasica Negra.jpeg",
+    "CamisaClasica Roja.jpeg",
+    "CamisaClasicaLogo AMARILLO.jpeg",
+    "CamisaClasicaLogo AZUL_MARINO.jpeg",
+    "CamisaClasicaLogo FUCSIA.jpeg",
+    "CamisaClasicaLogo LILA.jpeg",
+    "CamisaClasicaLogo MORADA.jpeg",
+    "CamisaClasicaLogo NEGRO.jpeg",
+    "CamisaClasicaLogo PALO_ROSA.jpeg",
+    "CamisaClasicaLogo ROJO.jpeg",
+    "CamisaClasicaLogo ROSADA.jpeg",
+    "CamisaClasicaLogo TERRACOTA.jpeg",
+    "CamisaClasicaLogo VERDE_MILITAR.jpeg",
+    "Licra_hombre.jpeg",
+    "Licra_hombre2.jpeg",
+    "LicraMujer AMARILLA.jpeg",
+    "LicraMujer AZUL_MARINO.jpeg",
+    "LicraMujer NEGRA.jpeg",
+    "LicraMujer ROSADA.jpeg",
+    "LicraMujer VERDE_MILITAR.jpeg",
+    "LicraMujer.jpeg",
+    "Short Para Hombre NEGRO.jpeg",
+    "Sport Bra LILA.jpeg",
+    "Sport Bra NEGRO.jpeg",
+    "Sport Bra ROSADO.jpeg",
+    "Sport Bra VERDE.jpeg",
+    "Trusas.jpeg",
+    "Wristbands AMARILLO.jpeg",
+    "Wristbands AZUL.jpeg",
+    "Wristbands NEGRO.jpeg",
+    "Wristbands ROJO.jpeg",
+    "Wristbands ROSADO.jpeg"
+  ]
+}

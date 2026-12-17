@@ -1,8 +1,8 @@
 "use client";
 
+import { VariantImage } from "@/components/shop/VariantImage";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
 import Link from "next/link";
 import { X, ShoppingBag, ArrowRight } from "lucide-react";
 import gsap from "gsap";
@@ -119,17 +119,7 @@ export function CartDrawer() {
               >
                 {/* Thumbnail */}
                 <div className="relative w-16 h-20 bg-[#222] flex-shrink-0 overflow-hidden">
-                  {item.imageUrl ? (
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.productName}
-                      fill
-                      sizes="64px"
-                      className="object-contain"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-b from-[#2a2a2a] to-[#1a1a1a]" />
-                  )}
+                  <VariantImage productName={item.productName} color={item.color} fallbackUrl={item.imageUrl} sizes="64px" />
                 </div>
 
                 {/* Info */}

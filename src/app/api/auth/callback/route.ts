@@ -1,3 +1,4 @@
+import { safeInternalPath } from "@/lib/safe-path";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -17,7 +18,7 @@ export async function GET(request: NextRequest) {
       const provider = user.app_metadata?.provider;
 
       // Prevent open redirect — se usa en cualquier redirect de acá en adelante
-      const safePath = /^\/(?!\/)/.test(next) ? next : "/";
+      const safePath = safeInternalPath(next);
 
       // For OAuth (Google, etc.): sync name from provider metadata and detect new users
       if (provider && provider !== "email") {

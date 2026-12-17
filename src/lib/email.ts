@@ -186,6 +186,34 @@ export async function sendOrderConfirmationEmail(params: {
   await sendEmail(to, `✅ Orden confirmada #${shortId} — BULL Weightlifting`, html);
 }
 
+/** Aviso interno de pedido nuevo. ADMIN_EMAIL permite cambiar el destino. */
+export async function sendNewOrderAdminEmail(params: {
+  orderId: string;
+  total: number;
+  paymentMethod: string;
+  customerName: string;
+  city: string;
+}): Promise<void> {
+  const shortId = params.orderId.slice(0, 8).toUpperCase();
+  const html = baseLayout(`
+    <div class="badge">Pedido nuevo</div>
+    <div class="card">
+      <div class="label">Orden</div>
+      <div class="value">#${shortId}</div>
+      <div class="label">Cliente</div>
+      <div class="value">${esc(params.customerName)} · ${esc(params.city)}</div>
+      <div class="label">Pago</div>
+      <div class="value">${PAY_LABELS[params.paymentMethod] ?? esc(params.paymentMethod)}</div>
+      <div class="total-row">${COP(params.total)}</div>
+    </div>
+  `);
+  await sendEmail(
+    process.env.ADMIN_EMAIL || "admin@bullweightlifting.com",
+    `Pedido nuevo #${shortId} — ${COP(params.total)}`,
+    html
+  );
+}
+
 export async function sendShippedEmail(params: {
   to: string;
   orderId: string;

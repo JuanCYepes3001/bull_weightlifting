@@ -5,7 +5,7 @@ import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendWhatsApp, buildOrderConfirmationMessage } from "@/lib/whatsapp";
-import { sendOrderConfirmationEmail } from "@/lib/email";
+import { sendOrderConfirmationEmail, sendNewOrderAdminEmail } from "@/lib/email";
 import { buildWompiCheckoutUrl, isWompiConfigured } from "@/lib/wompi";
 import { expireStaleWompiOrders } from "@/lib/payments";
 import { normalizeWhatsAppNumber } from "@/lib/phone";
@@ -160,6 +160,10 @@ async function insertOrder(
 
   // Non-blocking notifications — after() ensures these run after the response/redirect
   after(async () => {
+    await sendNewOrderAdminEmail({
+      orderId: order.id, total, paymentMethod,
+      customerName: shipping.full_name, city: shipping.city,
+    });
     await sendWhatsApp(
       shipping.phone,
       buildOrderConfirmationMessage({ orderId: order.id, items, total, paymentMethod, shipping, needsCustomization })

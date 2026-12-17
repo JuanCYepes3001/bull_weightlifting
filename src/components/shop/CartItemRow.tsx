@@ -1,7 +1,7 @@
 "use client";
 
+import { VariantImage } from "@/components/shop/VariantImage";
 import Link from "next/link";
-import Image from "next/image";
 import { Trash2, Minus, Plus } from "lucide-react";
 import { useCartStore, type LocalCartItem } from "@/store/cartStore";
 
@@ -19,11 +19,7 @@ export function CartItemRow({ item }: CartItemRowProps) {
         href={`/products/${item.productSlug}`}
         className="relative shrink-0 w-20 h-24 bg-[#111] border border-white/5 overflow-hidden flex items-center justify-center"
       >
-        {item.imageUrl ? (
-          <Image src={item.imageUrl} alt={item.productName} fill sizes="80px" className="object-contain" />
-        ) : (
-          <span className="font-heading text-crimson/20 text-2xl" aria-hidden>B</span>
-        )}
+        <VariantImage productName={item.productName} color={item.color} fallbackUrl={item.imageUrl} sizes="80px" />
       </Link>
 
       {/* Info */}

@@ -2,7 +2,7 @@ import { requireAuth } from "@/lib/auth";
 import { getOrderById } from "@/lib/queries/orders";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { VariantImage } from "@/components/shop/VariantImage";
 import { ArrowLeft, MapPin, Package, CreditCard, Calendar } from "lucide-react";
 import type { Metadata } from "next";
 import type { OrderStatus } from "@/types";
@@ -160,21 +160,14 @@ export default async function UserOrderDetailPage({
             const subtotal = item.unit_price * item.quantity;
             return (
               <div key={item.id} className="flex items-center gap-4 px-4 py-4">
-                {imgUrl ? (
-                  <div className="shrink-0 w-14 h-14 relative overflow-hidden bg-white/5">
-                    <Image
-                      src={imgUrl}
-                      alt={product?.name ?? ""}
-                      fill
-                      className="object-contain"
-                      sizes="56px"
-                    />
-                  </div>
-                ) : (
-                  <div className="shrink-0 w-14 h-14 bg-white/5 flex items-center justify-center">
-                    <Package size={16} className="text-white/20" />
-                  </div>
-                )}
+                <div className="shrink-0 w-14 h-14 relative overflow-hidden bg-white/5">
+                  <VariantImage
+                    productName={product?.name ?? ""}
+                    color={item.variant?.color ?? ""}
+                    fallbackUrl={imgUrl}
+                    sizes="56px"
+                  />
+                </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-horizon text-[11px] tracking-widest text-white truncate">
                     {product?.name ?? "Producto"}

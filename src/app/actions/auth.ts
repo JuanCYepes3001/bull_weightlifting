@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { safeInternalPath } from "@/lib/safe-path";
 import { headers } from "next/headers";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
@@ -84,7 +85,7 @@ export async function loginAction(formData: FormData): Promise<AuthResult> {
   }
 
   const redirectTo = formData.get("redirect") as string | null;
-  redirect(redirectTo && redirectTo.startsWith("/") ? redirectTo : "/");
+  redirect(safeInternalPath(redirectTo));
 }
 
 export async function registerAction(formData: FormData): Promise<AuthResult> {

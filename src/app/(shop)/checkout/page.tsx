@@ -1,7 +1,7 @@
 "use client";
 
+import { VariantImage } from "@/components/shop/VariantImage";
 import { useState, useEffect, useTransition } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShoppingBag, CreditCard, Truck, CheckCircle2, MapPin } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
@@ -285,11 +285,7 @@ export default function CheckoutPage() {
               {items.map((item) => (
                 <div key={item.variantId} className="flex gap-3">
                   <div className="relative w-12 h-14 bg-[#222] flex-shrink-0 overflow-hidden">
-                    {item.imageUrl ? (
-                      <Image src={item.imageUrl} alt={item.productName} fill sizes="48px" className="object-contain" />
-                    ) : (
-                      <div className="w-full h-full bg-[#2a2a2a]" />
-                    )}
+                    <VariantImage productName={item.productName} color={item.color} fallbackUrl={item.imageUrl} sizes="48px" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-body text-xs text-white truncate">{item.productName}</p>

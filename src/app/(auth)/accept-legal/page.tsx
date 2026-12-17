@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { safeInternalPath } from "@/lib/safe-path";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { needsLegalAcceptance } from "@/lib/legal/acceptance";
@@ -15,7 +16,7 @@ interface AcceptLegalPageProps {
 
 export default async function AcceptLegalPage({ searchParams }: AcceptLegalPageProps) {
   const { next } = await searchParams;
-  const safeNext = next && /^\/(?!\/)/.test(next) ? next : "/";
+  const safeNext = safeInternalPath(next);
 
   const supabase = await createClient();
   const {

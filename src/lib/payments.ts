@@ -1,6 +1,6 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendWhatsApp, buildOrderConfirmationMessage } from "@/lib/whatsapp";
-import { sendOrderConfirmationEmail } from "@/lib/email";
+import { sendOrderConfirmationEmail, sendNewOrderAdminEmail } from "@/lib/email";
 import { findWompiTransactionsByReference, type WompiTransaction } from "@/lib/wompi";
 import { isCustomizableProduct } from "@/lib/customization";
 
@@ -76,6 +76,10 @@ async function notifyPaidOrder(paymentId: string): Promise<void> {
   const total = Number(order.total);
 
   try {
+    await sendNewOrderAdminEmail({
+      orderId: order.id, total, paymentMethod: "wompi",
+      customerName: shipping?.full_name ?? "", city: shipping?.city ?? "",
+    });
     if (shipping?.phone) {
       await sendWhatsApp(
         shipping.phone,

@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireAdmin } from "@/lib/auth";
+import { stockChange } from "@/lib/order-stock";
 import {
   sendWhatsApp,
   buildStatusUpdateMessage,
@@ -79,6 +80,43 @@ async function buildManualPaymentCustomizationMessage(
   });
 }
 
+// Suma (1) o resta (-1) las unidades del pedido. Cada variante se actualiza
+// solo si el stock no cambió entre la lectura y la escritura.
+async function moveOrderStock(orderId: string, sign: 1 | -1): Promise<boolean> {
+  const db = createAdminClient();
+  const { data: items } = await db
+    .from("order_items")
+    .select("product_variant_id, quantity")
+    .eq("order_id", orderId);
+  const done: { id: string; qty: number }[] = [];
+
+  const add = async (id: string, delta: number): Promise<boolean> => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const { data: variant } = await db.from("product_variants").select("stock").eq("id", id).single();
+      if (!variant || variant.stock + delta < 0) return false;
+      const { data } = await db
+        .from("product_variants")
+        .update({ stock: variant.stock + delta })
+        .eq("id", id)
+        .eq("stock", variant.stock)
+        .select("id");
+      if (data?.length) return true;
+    }
+    return false;
+  };
+
+  for (const item of items ?? []) {
+    if (!item.product_variant_id) continue;
+    if (!(await add(item.product_variant_id, sign * item.quantity))) {
+      console.error(`[Stock] No se pudo ajustar la variante ${item.product_variant_id} (pedido ${orderId})`);
+      for (const d of done) await add(d.id, -sign * d.qty);
+      return false;
+    }
+    done.push({ id: item.product_variant_id, qty: item.quantity });
+  }
+  return true;
+}
+
 export async function updateOrderStatusAction(
   orderId: string,
   status: string
@@ -89,18 +127,33 @@ export async function updateOrderStatusAction(
 
   const { data: previous } = await supabase
     .from("orders")
-    .select("status")
+    .select("status, payment_status")
     .eq("id", orderId)
     .single();
+
+  if (!previous) return { error: "Orden no encontrada" };
+  const change = stockChange(previous.status, status);
+  // Reservar antes de reactivar: si ya no hay unidades, el pedido no cambia
+  if (change === "reserve" && !(await moveOrderStock(orderId, -1)))
+    return { error: "No hay stock suficiente para reactivar este pedido" };
 
   const { data: order, error } = await supabase
     .from("orders")
-    .update({ status: status as "pending" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded", updated_at: new Date().toISOString() })
+    .update({ status: status as "pending" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded", updated_at: new Date().toISOString(),
+      // Cerrar el pago pendiente: si no, el vencimiento de Wompi liberaría el stock otra vez
+      ...(change === "release" && previous.payment_status === "wompi_pending" ? { payment_status: "declined" } : {}),
+    })
     .eq("id", orderId)
+    // Si otro cambio llegó antes, no tocar el stock dos veces
+    .eq("status", previous.status)
     .select("id, user_id, total, payment_id, shipping_address")
     .single();
 
-  if (error) return { error: "Error al actualizar el estado de la orden" };
+  if (error) {
+    if (change === "reserve") await moveOrderStock(orderId, 1);
+    return { error: "Error al actualizar el estado de la orden" };
+  }
+  if (change === "release") await moveOrderStock(orderId, 1);
 
   // Send notifications after response — after() runs in background
   if (order) {

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { CheckCircle2, ShoppingBag, ArrowRight, AlertCircle } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
 import { Button } from "@/components/ui/Button";
+import { WHATSAPP_DISPLAY } from "@/lib/contact";
 
 // ─── Payment instructions config ─────────────────────────
 // Edit these values or set the corresponding NEXT_PUBLIC_ env vars.
@@ -13,7 +14,6 @@ const NEQUI_NUMBER    = process.env.NEXT_PUBLIC_NEQUI_NUMBER    ?? "000-000-0000
 const DAVIPLATA_NUMBER = process.env.NEXT_PUBLIC_DAVIPLATA_NUMBER ?? "000-000-0000";
 const DOLLAR_APP_USER = process.env.NEXT_PUBLIC_DOLLAR_APP_USER ?? "@bull.weightlifting";
 const GLOBAL66_ACCOUNT = process.env.NEXT_PUBLIC_GLOBAL66_ACCOUNT ?? "pagos@bullweightlifting.com";
-const WHATSAPP_NUMBER  = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER  ?? "+57 300 000 0000";
 
 interface MethodInfo {
   title: string;
@@ -31,7 +31,7 @@ function getMethodInfo(method: string | null): MethodInfo | null {
         steps: [
           `Abre Nequi y envía el monto exacto al número ${NEQUI_NUMBER}.`,
           "Toma captura de pantalla del comprobante.",
-          `Envíala por WhatsApp al ${WHATSAPP_NUMBER} con tu número de orden.`,
+          `Envíala por WhatsApp al ${WHATSAPP_DISPLAY} con tu número de orden.`,
         ],
       };
     case "daviplata":
@@ -41,7 +41,7 @@ function getMethodInfo(method: string | null): MethodInfo | null {
         steps: [
           `Abre Daviplata y envía el monto exacto al número ${DAVIPLATA_NUMBER}.`,
           "Toma captura de pantalla del comprobante.",
-          `Envíala por WhatsApp al ${WHATSAPP_NUMBER} con tu número de orden.`,
+          `Envíala por WhatsApp al ${WHATSAPP_DISPLAY} con tu número de orden.`,
         ],
       };
     case "dollar_app":
@@ -51,7 +51,7 @@ function getMethodInfo(method: string | null): MethodInfo | null {
         steps: [
           `Abre Dollar App y envía el pago al usuario ${DOLLAR_APP_USER}.`,
           "Toma captura de pantalla del comprobante.",
-          `Envíala por WhatsApp al ${WHATSAPP_NUMBER} con tu número de orden.`,
+          `Envíala por WhatsApp al ${WHATSAPP_DISPLAY} con tu número de orden.`,
         ],
         note: "El monto en USD equivalente te será informado por WhatsApp.",
       };
@@ -62,7 +62,7 @@ function getMethodInfo(method: string | null): MethodInfo | null {
         steps: [
           `Realiza la transferencia desde tu cuenta Global 66 a ${GLOBAL66_ACCOUNT}.`,
           "Toma captura de pantalla del comprobante.",
-          `Envíala por WhatsApp al ${WHATSAPP_NUMBER} con tu número de orden.`,
+          `Envíala por WhatsApp al ${WHATSAPP_DISPLAY} con tu número de orden.`,
         ],
         note: "El monto exacto y los datos de la cuenta te llegarán por WhatsApp.",
       };

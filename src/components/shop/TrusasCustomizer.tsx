@@ -1,11 +1,11 @@
 "use client";
 
+import { whatsAppUrl } from "@/lib/contact";
+
 export function TrusasCustomizer() {
-  const waNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
-  const message = encodeURIComponent(
+  const waUrl = whatsAppUrl(
     "¡Hola! Me interesa personalizar una trusa de BULL Weightlifting. ¿Me pueden ayudar con los detalles?"
   );
-  const waUrl = waNumber ? `https://wa.me/${waNumber}?text=${message}` : "https://wa.me/";
 
   return (
     <div className="border border-[#25D366]/20 bg-[#25D366]/5 p-4 space-y-4">

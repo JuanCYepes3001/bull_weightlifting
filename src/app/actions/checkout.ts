@@ -2,17 +2,10 @@
 
 import { redirect } from "next/navigation";
 import { after } from "next/server";
-import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendWhatsApp, buildOrderConfirmationMessage } from "@/lib/whatsapp";
 import { sendOrderConfirmationEmail } from "@/lib/email";
-import {
-  createPayPalOrder,
-  capturePayPalOrder,
-  getPayPalOrderAmount,
-  copToUSD,
-} from "@/lib/paypal";
 import { buildWompiCheckoutUrl, isWompiConfigured } from "@/lib/wompi";
 import { expireStaleWompiOrders } from "@/lib/payments";
 import { normalizeWhatsAppNumber } from "@/lib/phone";
@@ -219,147 +212,6 @@ export async function createOrderAction(
   redirect(
     `/checkout/success?order=${result.orderId}${isManual ? `&method=${paymentMethod}` : ""}`
   );
-}
-
-/** Current total of a cart from DB prices, verifying there is enough stock. */
-async function quoteCart(items: CheckoutItem[]): Promise<{ total: number } | { error: string }> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("product_variants")
-    .select("id, stock, products(price, is_on_sale, sale_price)")
-    .in("id", items.map((i) => i.variantId));
-  if (error || !data) return { error: "Error al verificar disponibilidad" };
-
-  let total = 0;
-  for (const item of items) {
-    const v = (data as VariantWithPrice[]).find((row) => row.id === item.variantId);
-    if (!v?.products) return { error: `Precio no disponible para ${item.productName}` };
-    if (!Number.isInteger(item.quantity) || item.quantity < 1 || v.stock < item.quantity) {
-      return { error: `Sin stock suficiente para ${item.productName}` };
-    }
-    const p = v.products;
-    total += (p.is_on_sale && p.sale_price != null ? p.sale_price : p.price) * item.quantity;
-  }
-  return { total };
-}
-
-/* ─── PayPal: step 1 — create order + store pending data ── */
-
-export async function createPayPalOrderAction(
-  items: CheckoutItem[],
-  shipping: ShippingAddress
-): Promise<{ approvalUrl: string } | { error: string }> {
-  if (!process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) {
-    return { error: "PayPal no está configurado en este servidor." };
-  }
-  // Validated before charging: a bad number must never surface after capture
-  const validShipping = withValidWhatsApp(shipping);
-  if (!validShipping) return { error: INVALID_WHATSAPP_ERROR };
-
-  // Re-fetch canonical prices from DB — client-supplied prices are never trusted
-  const supabase = await createClient();
-  const variantIds = items.map((i) => i.variantId);
-  const { data: pricingVariants, error: priceError } = await supabase
-    .from("product_variants")
-    .select("id, products(price, is_on_sale, sale_price)")
-    .in("id", variantIds);
-
-  if (priceError || !pricingVariants) return { error: "Error al verificar precios." };
-
-  const paypalPriceMap = new Map<string, number>();
-  for (const v of pricingVariants as VariantWithPrice[]) {
-    if (v.products) {
-      const p = v.products;
-      paypalPriceMap.set(v.id, p.is_on_sale && p.sale_price != null ? p.sale_price : p.price);
-    }
-  }
-
-  const total = items.reduce((s, i) => s + (paypalPriceMap.get(i.variantId) ?? 0) * i.quantity, 0);
-  const siteUrl = process.env.SITE_URL ?? "http://localhost:3000";
-
-  try {
-    const { paypalOrderId, approvalUrl } = await createPayPalOrder(
-      total,
-      `bull-${Date.now()}`,
-      `${siteUrl}/checkout/paypal-return`,
-      `${siteUrl}/checkout`
-    );
-
-    // Store pending checkout in a short-lived cookie. The customer can edit their
-    // own cookies, so amounts are recomputed from the DB when finalizing.
-    const jar = await cookies();
-    jar.set(
-      "paypal_pending",
-      JSON.stringify({ items, shipping: validShipping, paypalOrderId }),
-      { maxAge: 60 * 15, httpOnly: true, sameSite: "lax", path: "/" }
-    );
-
-    return { approvalUrl };
-  } catch {
-    return { error: "Error al conectar con PayPal. Intenta de nuevo." };
-  }
-}
-
-/* ─── PayPal: step 2 — capture + create DB order ────────── */
-
-export async function finalizePayPalOrderAction(
-  paypalOrderId: string
-): Promise<{ orderId: string } | { error: string }> {
-  const jar = await cookies();
-  const raw = jar.get("paypal_pending")?.value;
-  if (!raw) return { error: "Sesión de pago expirada. Intenta de nuevo desde el carrito." };
-
-  let pending: { items: CheckoutItem[]; shipping: ShippingAddress; paypalOrderId: string };
-  try {
-    pending = JSON.parse(raw);
-  } catch {
-    return { error: "Datos de pago inválidos." };
-  }
-
-  if (pending.paypalOrderId !== paypalOrderId) {
-    return { error: "El token de PayPal no coincide con la sesión." };
-  }
-
-  try {
-    // Checked BEFORE capturing: the cart must still be available and cost
-    // exactly what the customer approved in PayPal, so nobody pays for one cart
-    // and receives another, and nobody is charged for an order that can't exist
-    const quote = await quoteCart(pending.items);
-    if ("error" in quote) return quote;
-    const expectedUSD = copToUSD(quote.total);
-    const matchesCart = (amount: string) =>
-      Math.abs(parseFloat(amount) - parseFloat(expectedUSD)) <= 0.02;
-
-    const approvedAmount = await getPayPalOrderAmount(paypalOrderId);
-    if (!matchesCart(approvedAmount)) {
-      console.error(`[PayPal] Cart mismatch: approved=${approvedAmount} expected=${expectedUSD}`);
-      return { error: "El total del carrito cambió. No se realizó ningún cobro; intenta de nuevo." };
-    }
-
-    const { status, captureId, capturedAmount } = await capturePayPalOrder(paypalOrderId);
-    if (status !== "COMPLETED") {
-      return { error: `Pago no completado (estado: ${status}). Intenta de nuevo.` };
-    }
-    if (!matchesCart(capturedAmount)) {
-      console.error(`[PayPal] Amount mismatch: captured=${capturedAmount} expected=${expectedUSD}`);
-      return { error: "El monto capturado no coincide con el total. Contacta soporte." };
-    }
-
-    const result = await insertOrder(
-      pending.items,
-      pending.shipping,
-      "paypal",
-      captureId,
-      "approved"
-    );
-
-    if ("error" in result) return result;
-
-    jar.delete("paypal_pending");
-    return { orderId: result.orderId };
-  } catch {
-    return { error: "Error al capturar el pago de PayPal." };
-  }
 }
 
 /* ─── Wompi (tarjeta / PSE / Nequi) ─────────────────────────

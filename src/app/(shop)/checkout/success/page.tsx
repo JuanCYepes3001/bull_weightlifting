@@ -66,16 +66,6 @@ function getMethodInfo(method: string | null): MethodInfo | null {
         ],
         note: "El monto exacto y los datos de la cuenta te llegarán por WhatsApp.",
       };
-    case "paypal":
-      return {
-        title: "Pago procesado — PayPal",
-        isPending: false,
-        steps: [
-          "Tu pago fue capturado exitosamente vía PayPal.",
-          "Recibirás confirmación en el email asociado a tu cuenta PayPal.",
-          "Procederemos a preparar y despachar tu pedido.",
-        ],
-      };
     case "wompi":
       return {
         title: "Pago aprobado — Wompi",

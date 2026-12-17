@@ -7,12 +7,11 @@ import { checkLegalDocuments } from "./scripts/check-legal-docs.cjs";
 // To remove it, implement nonce-based CSP — see https://nextjs.org/docs/app/building-your-application/configuring/content-security-policy
 const ContentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.paypal.com https://www.paypalobjects.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://source.unsplash.com https://www.paypal.com https://www.paypalobjects.com",
+  "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://source.unsplash.com",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.paypal.com https://api-m.paypal.com https://api-m.sandbox.paypal.com",
-  "frame-src https://www.paypal.com https://www.sandbox.paypal.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

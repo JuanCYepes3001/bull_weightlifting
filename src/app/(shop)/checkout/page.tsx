@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ShoppingBag, CreditCard, Truck, CheckCircle2, MapPin } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
-import { createOrderAction, createPayPalOrderAction, createWompiCheckoutAction } from "@/app/actions/checkout";
+import { createOrderAction, createWompiCheckoutAction } from "@/app/actions/checkout";
 import { getUserAddressesAction } from "@/app/actions/addresses";
 import { AddressForm, EMPTY_ADDRESS, type AddressValue } from "@/components/ui/AddressForm";
 import { Input } from "@/components/ui/Input";
@@ -19,7 +19,6 @@ import type { Address } from "@/types";
 // Nequi, PSE and cards with automatic confirmation.
 const PAYMENT_METHODS = [
   { id: "wompi",         label: "Tarjeta, PSE o Nequi", icon: "💳", note: "Pago seguro con Wompi" },
-  { id: "paypal",        label: "PayPal",               icon: "🌐", note: "Pago internacional (USD)" },
   { id: "contraentrega", label: "Contra entrega",       icon: "🚚", note: "Pago en efectivo al recibir" },
 ];
 
@@ -114,17 +113,6 @@ export default function CheckoutPage() {
           setServerError(result.error);
         } else {
           window.location.href = result.checkoutUrl;
-        }
-        return;
-      }
-
-      // PayPal: redirect to PayPal approval page
-      if (paymentMethod === "paypal") {
-        const result = await createPayPalOrderAction(checkoutItems, shippingData);
-        if ("error" in result) {
-          setServerError(result.error);
-        } else {
-          window.location.href = result.approvalUrl;
         }
         return;
       }

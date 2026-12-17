@@ -85,7 +85,6 @@ Implementamos medidas técnicas, humanas y administrativas razonables y adecuada
 Este sitio web utiliza únicamente cookies y almacenamiento del navegador necesarios para su funcionamiento:
 
 - **Sesión de usuario**: cookies que permiten iniciar sesión y mantener la cuenta abierta.
-- **Pago con PayPal**: una cookie temporal, con una duración máxima de 15 minutos, que conserva los datos del pedido mientras se completa el pago.
 - **Carrito de compras**: los productos seleccionados se guardan en el almacenamiento local del navegador.
 - **Preferencias**: el cierre del aviso de cookies y la aceptación de la ventana de términos se recuerdan en el almacenamiento local del navegador.
 
